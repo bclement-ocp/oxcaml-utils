@@ -128,8 +128,12 @@ rule line indent stack = parse
   | ('-'+ | (['0'-'9']+ ('.' ['0'-'9']*)? as time) 's')
     { let time = Option.map float_of_string time in
       let alloc = memory lexbuf in
-      let top_heap = memory lexbuf in
-      let absolute_top_heap = memory lexbuf in
+      (* top heap and absolute top heap are no longer provided in OxCaml
+         profiles since https://github.com/oxcaml/oxcaml/pull/7910
+
+         TODO: restore compatibility with upstream profiles... *)
+      let top_heap = None (* memory lexbuf *) in
+      let absolute_top_heap = None (* memory lexbuf *) in
       let counters, pass_name = counters_and_pass_name lexbuf in
       let stack =
         add_row stack indent
