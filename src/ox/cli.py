@@ -290,6 +290,7 @@ autoconf --force
 
 export DUNE_JOBS={jobs}
 export OCAMLPARAM={",".join(["_"] + ocamlparams)}
+export BUILD_OCAMLPARAM={",".join(["_"] + ocamlparams)}
 {make_cmd}
 {extra}
 """)
@@ -423,7 +424,7 @@ class OxcamlBenchmark:
 
             build_dir = self.revision.unpack(os.path.join(unpack_dir, "source"))
 
-            boot_ws = os.path.join(build_dir, "duneconf", "boot.ws")
+            boot_ws = os.path.join(build_dir, "dune-workspace")
             with open(boot_ws, "w") as fp:
                 self.configuration.write_boot_ws(
                     fp,
